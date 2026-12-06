@@ -4,19 +4,6 @@ Twelve people order lunch. Someone changes their mind. The person calling the re
 
 **[Try a sample order](https://menubox.chanuar.com/demo)** · [Browse restaurant menus](https://menubox.chanuar.com/options)
 
-## A burger, then a change of plan
-
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/demo-choice.webp">
-  <img src="assets/demo-menu.webp" alt="The Spanish demo menu with one La clásica burger selected for €8.50.">
-</picture>
-
-1. Add **La clásica**, enter a name and confirm. The sample ticket shows **€8.50**.
-2. Choose **Editar pedido** and add **Papas de la casa** for **€3.50**.
-3. Confirm again. The same ticket now lists the burger and fries for **€12.00**.
-
-The demo keeps everything in memory. Refresh the page to start over.
-
 ## When the team orders for real
 
 Browse menus and opening hours in Spanish. When a weekly order opens, each person picks their dishes and can edit them from the same browser until the order closes. The admin gets a single summary to use when calling the restaurant. PostgreSQL calculates the prices and keeps a snapshot of each order.
