@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="244" viewBox="0 0 1000 244" role="img" aria-labelledby="title description">
+  <title id="title">MenuBox — Team lunch orders</title>
+  <desc id="description">A sample lunch ticket lists a classic burger for €8.50 and house fries for €3.50, totaling €12.00.</desc>
+  <style>
+    :root {
+      --ink: #25251f; --muted: #514d42; --tomato: #a43825; --herb: #41614b;
+      --wash: #d7bc91; --paper: #fffaf2; --rule: #a49781;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #fff1db; --muted: #decdb6; --tomato: #ff9a79; --herb: #a2c3a9;
+        --wash: #776044; --paper: #302b24; --rule: #a99880;
+      }
+    }
+  </style>
+  <defs>
+    <clipPath id="frame"><rect width="1000" height="244" rx="14"/></clipPath>
+    <pattern id="cloth" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <path d="M0 0h48v5H0zM0 0h5v48H0z" fill="var(--herb)" opacity=".10"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1000" height="244" fill="var(--wash)" opacity=".17"/>
+    <rect x="580" width="420" height="244" fill="url(#cloth)"/>
+    <rect x="42" y="34" width="44" height="44" rx="11" fill="#b8422c"/>
+    <g transform="translate(46 38) scale(.9)" fill="none" stroke="#fffaf2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 16h28l-3 17H9L6 16ZM6 16l5-8h6m17 8-5-8h-4"/>
+      <path d="M17 5h8v18l-2-1.5-2 1.5-2-1.5-2 1.5V5Zm3 5h2m-2 4h2M13 28h14"/>
+    </g>
+    <text x="39" y="154" fill="var(--ink)" font-family="Georgia, serif" font-size="79" font-weight="bold" letter-spacing="-4">MenuBox</text>
+    <text x="44" y="200" fill="var(--muted)" font-family="Segoe UI, Arial, sans-serif" font-size="25">One weekly lunch order for the whole team.</text>
+    <g transform="translate(661 9) rotate(4 138 110)">
+      <path d="M0 0h274v210l-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6-7 6-7-6L0 216z" fill="var(--paper)" stroke="var(--rule)" stroke-width="1"/>
+      <path d="M0 2h274" stroke="var(--tomato)" stroke-width="4"/>
+      <g font-family="Consolas, monospace" fill="var(--ink)">
+        <text x="20" y="38" fill="var(--tomato)" font-size="18" font-weight="bold" letter-spacing="2">SAMPLE ORDER</text>
+        <path d="M20 54h234 M20 136h234" stroke="var(--rule)" stroke-dasharray="4 4"/>
+        <g font-size="16"><text x="20" y="84">Classic burger</text><text x="254" y="84" text-anchor="end">€8.50</text>
+          <text x="20" y="114">House fries</text><text x="254" y="114" text-anchor="end">€3.50</text></g>
+        <g fill="var(--herb)" font-weight="bold" font-size="22"><text x="20" y="177">TOTAL</text><text x="254" y="177" text-anchor="end">€12.00</text></g>
+      </g>
+    </g>
+  </g>
+</svg>
