@@ -2793,7 +2793,6 @@ body.food-page .food-admin-current :focus-visible {
   }
 }
 
-/* Demo, catalogue and brief feedback share the existing MenuBox palette. */
 .food-demo-notice {
   display: flex;
   align-items: center;
