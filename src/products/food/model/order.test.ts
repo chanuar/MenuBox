@@ -61,6 +61,26 @@ describe('food order utilities', () => {
     ).toBeNull();
   });
 
+  it('rejects text longer than the database accepts', () => {
+    const cart = { a: { quantity: 1, note: '' } };
+    expect(validateOrder({ displayName: 'a'.repeat(81), orderNote: '', cart })).toMatch(/80/);
+    expect(validateOrder({ displayName: ` ${'a'.repeat(80)} `, orderNote: '', cart })).toBeNull();
+    expect(validateOrder({ displayName: 'Ana', orderNote: 'a'.repeat(501), cart })).toMatch(/500/);
+    expect(
+      validateOrder({
+        displayName: 'Ana',
+        orderNote: '',
+        cart: { a: { quantity: 1, note: 'a'.repeat(241) } },
+      }),
+    ).toMatch(/240/);
+  });
+
+  it('drops empty lines and sends blank item notes as null', () => {
+    expect(
+      cartToPayload({ gone: { quantity: 0, note: 'Sin sal' }, a: { quantity: 1, note: '   ' } }),
+    ).toEqual([{ menu_item_id: 'a', quantity: 1, note: null }]);
+  });
+
   it('round-trips order items into a replacement payload', () => {
     const cart = orderToCart({ items: [{ menuItemId: 'a', quantity: 2, note: 'Salsa aparte' }] });
     expect(cartToPayload(cart)).toEqual([{ menu_item_id: 'a', quantity: 2, note: 'Salsa aparte' }]);
