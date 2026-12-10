@@ -30,7 +30,7 @@ const META = {
     description: 'Gira la ruleta y elige al azar entre los restaurantes de MenuBox.',
   },
   notFound: {
-    title: 'Página no encontrada — MenuBox',
+    title: 'Página no encontrada | MenuBox',
     description: 'La página que buscas no existe.',
   },
 } as const;
