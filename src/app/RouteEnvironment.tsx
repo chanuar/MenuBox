@@ -7,26 +7,26 @@ const SITE_URL = 'https://menubox.chanuar.com';
 
 const META = {
   food: {
-    title: 'MenuBox',
+    title: 'MenuBox | Pedido semanal del equipo',
     description:
       'Elige restaurante, comparte la carta y reúne el pedido semanal del equipo en un solo lugar.',
   },
   options: {
-    title: 'MenuBox',
+    title: 'Restaurantes y cartas | MenuBox',
     description:
       'Explora las cartas de los restaurantes, busca platos y consulta precios y horarios en MenuBox.',
   },
   demo: {
-    title: 'MenuBox',
+    title: 'Demo | MenuBox',
     description:
       'Prueba MenuBox: elige platos, revisa el total y crea un ticket de ejemplo sin enviar un pedido real.',
   },
   admin: {
-    title: 'MenuBox',
+    title: 'Administración | MenuBox',
     description: 'Administración segura del pedido semanal del equipo.',
   },
   roulette: {
-    title: 'MenuBox',
+    title: 'Ruleta de restaurantes | MenuBox',
     description: 'Gira la ruleta y elige al azar entre los restaurantes de MenuBox.',
   },
   notFound: {

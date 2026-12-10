@@ -22,11 +22,16 @@ afterEach(cleanup);
 
 describe('route surfaces', () => {
   it.each([
-    { path: '/', page: 'food', title: 'MenuBox', indexed: true },
-    { path: '/options', page: 'options', title: 'MenuBox', indexed: true },
-    { path: '/admin', page: 'admin', title: 'MenuBox', indexed: false },
-    { path: '/roulette', page: 'roulette', title: 'MenuBox', indexed: false },
-    { path: '/demo', page: 'demo', title: 'MenuBox', indexed: false },
+    { path: '/', page: 'food', title: 'MenuBox | Pedido semanal del equipo', indexed: true },
+    { path: '/options', page: 'options', title: 'Restaurantes y cartas | MenuBox', indexed: true },
+    { path: '/admin', page: 'admin', title: 'Administración | MenuBox', indexed: false },
+    {
+      path: '/roulette',
+      page: 'roulette',
+      title: 'Ruleta de restaurantes | MenuBox',
+      indexed: false,
+    },
+    { path: '/demo', page: 'demo', title: 'Demo | MenuBox', indexed: false },
   ])(
     'shows accessible initial loading with matching metadata at $path',
     async ({ path, page, title, indexed }) => {
