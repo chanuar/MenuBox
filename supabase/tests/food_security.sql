@@ -2,7 +2,7 @@
 begin;
 
 create extension if not exists pgtap with schema extensions;
-select extensions.plan(33);
+select extensions.plan(38);
 
 select extensions.has_table('food', 'food_admins', 'food.food_admins exists');
 select extensions.has_table('food', 'restaurants', 'food.restaurants exists');
@@ -219,6 +219,36 @@ select extensions.is(
   )->'items'->0->>'unit_price_cents')::integer,
   725,
   'historical prices remain immutable after scraper updates'
+);
+
+select extensions.function_privs_are(
+  'public', 'food_admin_set_order_paid', array['uuid','boolean'], 'anon', array[]::name[],
+  'anonymous callers cannot change payments'
+);
+select set_config('request.jwt.claim.role', 'authenticated', true);
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000f002', true);
+select extensions.throws_ok(
+  'select public.food_admin_set_order_paid(null, true)',
+  'P0001', 'FOOD_FORBIDDEN', 'non-admins cannot record payments'
+);
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000f001', true);
+select extensions.throws_ok(
+  format('select public.food_admin_set_order_paid(%L, true)',
+    (select result->>'order_id' from food_test_orders where label = 'a')),
+  'P0001', 'FOOD_INVALID_INPUT', 'open orders cannot be marked paid'
+);
+select public.food_admin_close_cycle('00000000-0000-0000-0000-00000000f301', 101);
+select public.food_admin_set_order_paid((result->>'order_id')::uuid, true)
+from food_test_orders where label = 'a';
+select extensions.ok(
+  jsonb_path_exists(public.food_admin_history(), '$[*].orders[*] ? (@.display_name == "Ana" && @.is_paid == true)'),
+  'history includes the payment'
+);
+select public.food_admin_set_order_paid((result->>'order_id')::uuid, false)
+from food_test_orders where label = 'a';
+select extensions.ok(
+  jsonb_path_exists(public.food_admin_history(), '$[*].orders[*] ? (@.display_name == "Ana" && @.is_paid == false)'),
+  'admins can undo payments'
 );
 
 select * from extensions.finish();

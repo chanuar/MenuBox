@@ -16,6 +16,9 @@ administrator edits its schedule from the **Restaurantes** tab in `/admin`.
 After that first manual edit, later catalog syncs preserve the administrator's
 hours. Schedules support up to four periods per day in `Atlantic/Canary` time.
 
+Apply `20261212000000_order_payments.sql` before deploying the payment checkboxes.
+Existing orders start unchecked. Only administrators can change payments on closed orders.
+
 ## First administrator
 
 1. Create the administrator in Supabase Authentication (email/password).
