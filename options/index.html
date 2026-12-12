@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Explora las cartas de los restaurantes, busca platos y consulta precios y horarios en MenuBox."
+      content="Consulta los horarios de los restaurantes del equipo, abre cada carta y busca platos y precios antes de elegir dónde comer."
     />
     <meta name="theme-color" content="#f7f1e7" />
 
-    <meta property="og:title" content="Restaurantes y cartas | MenuBox" />
+    <meta property="og:title" content="Cartas, precios y horarios de restaurantes | MenuBox" />
     <meta
       property="og:description"
-      content="Explora las cartas de los restaurantes, busca platos y consulta precios y horarios en MenuBox."
+      content="Consulta los horarios de los restaurantes del equipo, abre cada carta y busca platos y precios antes de elegir dónde comer."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MenuBox" />
@@ -23,19 +23,33 @@
     <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Restaurantes y cartas | MenuBox" />
+    <meta name="twitter:title" content="Cartas, precios y horarios de restaurantes | MenuBox" />
     <meta
       name="twitter:description"
-      content="Explora las cartas de los restaurantes, busca platos y consulta precios y horarios en MenuBox."
+      content="Consulta los horarios de los restaurantes del equipo, abre cada carta y busca platos y precios antes de elegir dónde comer."
     />
     <meta name="twitter:image" content="https://menubox.chanuar.com/food-og.png" />
 
     <link rel="canonical" href="https://menubox.chanuar.com/options" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Restaurantes y cartas | MenuBox</title>
+    <title>Cartas, precios y horarios de restaurantes | MenuBox</title>
   </head>
   <body class="food-page">
-    <div id="root"></div>
+    <div id="root">
+      <div class="food-shell">
+        <a class="food-skip-link" href="#main-content">Saltar al contenido principal</a>
+        <main id="main-content" class="food-state food-state--centered" tabindex="-1">
+          <p class="food-kicker">MenuBox</p>
+          <h1>Cartas y horarios de restaurantes</h1>
+          <p>
+            Consulta los horarios de los restaurantes del equipo, abre cada carta y busca platos y
+            precios antes de elegir dónde comer.
+          </p>
+          <a class="food-button food-button--quiet" href="/">Ir a mi pedido</a>
+          <noscript>Activa JavaScript para consultar las cartas y preparar tu pedido.</noscript>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>

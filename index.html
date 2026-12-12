@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Elige restaurante, comparte la carta y reúne el pedido semanal del equipo en un solo lugar."
+      content="Organiza el pedido semanal de comida con MenuBox. Cada persona elige sus platos y quien llama al restaurante tiene todo el pedido en un solo resumen."
     />
     <meta name="theme-color" content="#f7f1e7" />
 
-    <meta property="og:title" content="MenuBox | Pedido semanal del equipo" />
+    <meta property="og:title" content="MenuBox | Pedidos de comida en equipo" />
     <meta
       property="og:description"
-      content="Elige restaurante, comparte la carta y reúne el pedido semanal del equipo en un solo lugar."
+      content="Organiza el pedido semanal de comida con MenuBox. Cada persona elige sus platos y quien llama al restaurante tiene todo el pedido en un solo resumen."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="MenuBox" />
@@ -23,19 +23,48 @@
     <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="MenuBox | Pedido semanal del equipo" />
+    <meta name="twitter:title" content="MenuBox | Pedidos de comida en equipo" />
     <meta
       name="twitter:description"
-      content="Elige restaurante, comparte la carta y reúne el pedido semanal del equipo en un solo lugar."
+      content="Organiza el pedido semanal de comida con MenuBox. Cada persona elige sus platos y quien llama al restaurante tiene todo el pedido en un solo resumen."
     />
     <meta name="twitter:image" content="https://menubox.chanuar.com/food-og.png" />
 
     <link rel="canonical" href="https://menubox.chanuar.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>MenuBox | Pedido semanal del equipo</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "MenuBox",
+        "url": "https://menubox.chanuar.com/",
+        "inLanguage": "es",
+        "creator": {
+          "@type": "Person",
+          "@id": "https://chanuar.com/#person",
+          "name": "Carlos Chanuar",
+          "url": "https://chanuar.com/"
+        }
+      }
+    </script>
+    <title>MenuBox | Pedidos de comida en equipo</title>
   </head>
   <body class="food-page">
-    <div id="root"></div>
+    <div id="root">
+      <div class="food-shell">
+        <a class="food-skip-link" href="#main-content">Saltar al contenido principal</a>
+        <main id="main-content" class="food-state food-state--centered" tabindex="-1">
+          <p class="food-kicker">MenuBox</p>
+          <h1>Pedidos de comida en equipo</h1>
+          <p>
+            Organiza el pedido semanal de comida con MenuBox. Cada persona elige sus platos y quien
+            llama al restaurante tiene todo el pedido en un solo resumen.
+          </p>
+          <a class="food-button food-button--quiet" href="/options">Explorar restaurantes</a>
+          <noscript>Activa JavaScript para consultar las cartas y preparar tu pedido.</noscript>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>

@@ -90,7 +90,10 @@ function EmptyWeek() {
       </div>
       <p className="food-kicker">Esta semana</p>
       <h1>Estamos preparando la próxima mesa</h1>
-      <p>No hay ningún pedido abierto. Mientras el equipo elige, encuentra tu próximo favorito.</p>
+      <p>
+        Ahora no hay ningún pedido abierto. Puedes consultar las cartas o probar cómo se hace un
+        pedido en equipo.
+      </p>
       <div className="food-state__actions">
         <Link className="food-button" to="/demo">
           Probar un pedido de ejemplo
@@ -643,7 +646,7 @@ export function FoodApp({
             <p>
               {demo
                 ? 'Elige, combina y prueba. Prepara tu pedido de ejemplo y descubre cómo queda el ticket del equipo.'
-                : 'La mesa del equipo empieza aquí. Elige algo rico, nosotros lo apuntamos.'}
+                : 'Elige tus platos y revisa el total antes de sumarte al pedido del equipo.'}
             </p>
             {!demo && (
               <>

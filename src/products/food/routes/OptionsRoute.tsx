@@ -50,11 +50,14 @@ export function Component() {
       <main id="main-content" className="food-options" tabIndex={-1}>
         <header className="food-options__intro">
           <div>
-            <p className="food-kicker">Las cartas del equipo</p>
-            <h1>Un sitio para cada antojo.</h1>
+            <p className="food-kicker">Restaurantes del equipo</p>
+            <h1>Cartas y horarios de restaurantes</h1>
           </div>
           <div className="food-options__aside">
-            <p>Explora restaurantes, consulta sus horarios y encuentra la próxima mesa.</p>
+            <p>
+              Abre una carta para buscar platos y consultar precios. Revisa los horarios antes de
+              elegir dónde comer.
+            </p>
             <Link className="food-button food-button--quiet" to="/roulette">
               Que decida la suerte <span aria-hidden="true">↗</span>
             </Link>

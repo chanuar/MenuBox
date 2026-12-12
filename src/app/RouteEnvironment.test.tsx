@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
@@ -22,8 +23,13 @@ afterEach(cleanup);
 
 describe('route surfaces', () => {
   it.each([
-    { path: '/', page: 'food', title: 'MenuBox | Pedido semanal del equipo', indexed: true },
-    { path: '/options', page: 'options', title: 'Restaurantes y cartas | MenuBox', indexed: true },
+    { path: '/', page: 'food', title: 'MenuBox | Pedidos de comida en equipo', indexed: true },
+    {
+      path: '/options',
+      page: 'options',
+      title: 'Cartas, precios y horarios de restaurantes | MenuBox',
+      indexed: true,
+    },
     { path: '/admin', page: 'admin', title: 'Administración | MenuBox', indexed: false },
     {
       path: '/roulette',
@@ -57,7 +63,37 @@ describe('route surfaces', () => {
       expect(document.body).toHaveClass('food-page');
       expect(document.documentElement.lang).toBe('es');
       expect(document.title).toBe(title);
+      const entry = new DOMParser().parseFromString(
+        readFileSync(path === '/' ? 'index.html' : `.${path}/index.html`, 'utf8'),
+        'text/html',
+      );
+      expect(entry.title).toBe(title);
+      const schema = 'script[type="application/ld+json"]';
+      expect(document.querySelectorAll(schema)).toHaveLength(path === '/' ? 1 : 0);
+      if (path === '/') {
+        expect(JSON.parse(document.querySelector(schema)!.textContent!)).toEqual(
+          JSON.parse(entry.querySelector(schema)!.textContent!),
+        );
+      }
       if (indexed) {
+        expect(entry.querySelector('h1')?.textContent).toBe(
+          screen.getByRole('heading', { level: 1 }).textContent,
+        );
+        expect(entry.querySelector('main a')?.getAttribute('href')).toBe(
+          path === '/' ? '/options' : '/',
+        );
+        for (const selector of [
+          'meta[name="description"]',
+          'meta[property="og:description"]',
+          'meta[name="twitter:description"]',
+          'link[rel="canonical"]',
+        ]) {
+          const attr = selector.startsWith('link') ? 'href' : 'content';
+          expect(document.head.querySelector(selector)).toHaveAttribute(
+            attr,
+            entry.querySelector(selector)!.getAttribute(attr),
+          );
+        }
         expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
         expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
           'href',
@@ -172,6 +208,9 @@ describe('route surfaces', () => {
       ['Restaurantes', '/options'],
     ] as const) {
       await user.click(screen.getByRole('link', { name }));
+      expect(document.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(
+        path === '/' ? 1 : 0,
+      );
       expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
         'href',
         `https://menubox.chanuar.com${path}`,

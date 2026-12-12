@@ -7,14 +7,14 @@ const SITE_URL = 'https://menubox.chanuar.com';
 
 const META = {
   food: {
-    title: 'MenuBox | Pedido semanal del equipo',
+    title: 'MenuBox | Pedidos de comida en equipo',
     description:
-      'Elige restaurante, comparte la carta y reúne el pedido semanal del equipo en un solo lugar.',
+      'Organiza el pedido semanal de comida con MenuBox. Cada persona elige sus platos y quien llama al restaurante tiene todo el pedido en un solo resumen.',
   },
   options: {
-    title: 'Restaurantes y cartas | MenuBox',
+    title: 'Cartas, precios y horarios de restaurantes | MenuBox',
     description:
-      'Explora las cartas de los restaurantes, busca platos y consulta precios y horarios en MenuBox.',
+      'Consulta los horarios de los restaurantes del equipo, abre cada carta y busca platos y precios antes de elegir dónde comer.',
   },
   demo: {
     title: 'Demo | MenuBox',
@@ -91,6 +91,23 @@ export function RouteEnvironment({ loading = false }: { loading?: boolean }) {
         <meta name="robots" content="noindex, nofollow" />
       )}
       <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+      {name === 'food' && (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'MenuBox',
+            url: pageUrl,
+            inLanguage: 'es',
+            creator: {
+              '@type': 'Person',
+              '@id': 'https://chanuar.com/#person',
+              name: 'Carlos Chanuar',
+              url: 'https://chanuar.com/',
+            },
+          })}
+        </script>
+      )}
       {loading ? (
         <div
           className="food-shell"
@@ -104,7 +121,14 @@ export function RouteEnvironment({ loading = false }: { loading?: boolean }) {
               <FoodMark />
             </div>
             <p className="food-kicker">La mesa del equipo</p>
-            <h1>Preparando la mesa</h1>
+            <h1>
+              {name === 'food'
+                ? 'Pedidos de comida en equipo'
+                : name === 'options'
+                  ? 'Cartas y horarios de restaurantes'
+                  : 'Preparando la mesa'}
+            </h1>
+            {canonicalPath && <p>{meta.description}</p>}
             <p role="status">Estamos cargando MenuBox.</p>
           </main>
         </div>
