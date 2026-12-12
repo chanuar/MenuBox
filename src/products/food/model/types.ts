@@ -70,6 +70,7 @@ export type AdminOrderItem = {
 };
 
 export type AdminOrder = {
+  isPaid: boolean;
   id: string;
   displayName: string;
   note: string;

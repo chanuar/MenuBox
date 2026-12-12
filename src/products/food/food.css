@@ -1840,6 +1840,7 @@ body.food-page .food-admin-current :focus-visible {
   font-size: 0.875rem;
   font-weight: 800;
 }
+.food-history-paid input,
 .food-hours-form__toggle input {
   width: 18px;
   height: 18px;
@@ -1927,15 +1928,39 @@ body.food-page .food-admin-current :focus-visible {
   padding: 0 22px 14px;
 }
 .food-history-order {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 20px;
   padding: 12px 0;
   border-top: 1px solid #ece3d7;
   font-size: 0.8rem;
 }
 .food-history-order > div {
   display: grid;
+}
+.food-history-amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.food-history-paid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .food-history-order {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .food-history-amount {
+    grid-area: 2 / 1;
+    text-align: left;
+  }
+  .food-history-paid {
+    grid-area: 1 / 2 / 3;
+  }
 }
 .food-history-order span {
   color: var(--food-muted);

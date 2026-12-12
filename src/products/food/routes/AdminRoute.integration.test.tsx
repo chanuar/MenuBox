@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   openCycle: vi.fn(),
   updateRestaurantHours: vi.fn(),
   closeCycle: vi.fn(),
+  setOrderPaid: vi.fn(),
 }));
 
 vi.mock('../api/foodApi', () => ({
@@ -42,6 +43,7 @@ vi.mock('../api/foodApi', () => ({
     openCycle: mocks.openCycle,
     updateRestaurantHours: mocks.updateRestaurantHours,
     closeCycle: mocks.closeCycle,
+    setOrderPaid: mocks.setOrderPaid,
   },
 }));
 
@@ -138,6 +140,53 @@ describe('authenticated food administration', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Revisa tus credenciales.');
     expect(screen.getByLabelText(/Correo/)).toHaveAttribute('aria-invalid', 'true');
     expect(screen.getByLabelText(/Contrase/)).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('splits delivery by order and shows saved payments only after closure', async () => {
+    mocks.sessionValue = session;
+    const orders = ['Ana', 'Luis'].map((name) => ({
+      id: name,
+      displayName: name,
+      totalCents: 700,
+      items: [],
+      isPaid: false,
+    }));
+    mocks.current.mockResolvedValue({ ...cycle, orders, subtotalCents: 1400 });
+    const closed = {
+      ...cycle,
+      status: 'closed',
+      orders,
+      serviceFeeCents: 101,
+      subtotalCents: 1400,
+      totalCents: 1501,
+    };
+    mocks.history.mockResolvedValue([closed]);
+    const user = userEvent.setup();
+    renderAdmin();
+    const fee = await screen.findByLabelText(/Gastos de envío/);
+    await user.clear(fee);
+    await user.type(fee, '1,01');
+    expect(screen.getByText(/7,51\s*€/)).toBeVisible();
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    await user.click(screen.getByRole('tab', { name: /Historial/ }));
+    await user.click(screen.getByText('La Cocina'));
+    expect(screen.getByText(/7,51\s*€/)).toBeVisible();
+    expect(screen.getByText(/7,50\s*€/)).toBeVisible();
+    const paid = screen.getByRole('checkbox', { name: 'Pagado por Ana' });
+    mocks.setOrderPaid.mockImplementationOnce(async () => {
+      mocks.history.mockResolvedValue([
+        { ...closed, orders: orders.map((order) => ({ ...order, isPaid: order.id === 'Ana' })) },
+      ]);
+    });
+    await user.click(paid);
+    expect(mocks.setOrderPaid).toHaveBeenCalledWith('Ana', true);
+    await waitFor(() => expect(paid).toBeChecked());
+    expect(screen.getByRole('checkbox', { name: 'Pagado por Luis' })).not.toBeChecked();
+    mocks.setOrderPaid.mockRejectedValueOnce(new Error('Error al guardar'));
+    await user.click(paid);
+    expect(mocks.setOrderPaid).toHaveBeenLastCalledWith('Ana', false);
+    expect(await screen.findByRole('alert')).toHaveTextContent('Error al guardar');
+    expect(paid).toBeChecked();
   });
 
   it('focuses the history tab after closing a cycle and keeps a reload separate from a failed mutation', async () => {

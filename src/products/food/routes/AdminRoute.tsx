@@ -3,7 +3,7 @@ import { Link, useLoaderData, useRevalidator } from 'react-router';
 import { foodAdminApi, foodAuth, foodConfigured, FoodApiError } from '../api/foodApi';
 import FoodHeader from '../components/FoodHeader';
 import { OpeningHours, OpeningHoursForm } from '../components/OpeningHours';
-import { aggregateItems, parseServiceFee } from '../model/admin';
+import { aggregateItems, feeShareCents, parseServiceFee } from '../model/admin';
 import { formatEuros, formatSpanishDate } from '../model/order';
 import type { AdminCycle, AdminRouteData, OpeningDay, Restaurant } from '../model/types';
 
@@ -111,7 +111,7 @@ function CycleTotals({ cycle, serviceFeeCents }: { cycle: AdminCycle; serviceFee
         <strong>{formatEuros(subtotal)}</strong>
       </div>
       <div>
-        <span>Gastos de servicio</span>
+        <span>Gastos de envío</span>
         <strong>{formatEuros(fee)}</strong>
       </div>
       <div className="food-cycle-totals__final">
@@ -157,7 +157,7 @@ function OrderGroups({ cycle, serviceFeeCents }: { cycle: AdminCycle; serviceFee
         <div className="food-inline-empty">Todavía no ha llegado ningún pedido.</div>
       ) : mode === 'people' ? (
         <div className="food-admin-order-list">
-          {cycle.orders.map((order) => (
+          {cycle.orders.map((order, index) => (
             <article key={order.id} className="food-admin-order">
               <div className="food-admin-order__person">
                 <div className="food-avatar" aria-hidden="true">
@@ -167,7 +167,11 @@ function OrderGroups({ cycle, serviceFeeCents }: { cycle: AdminCycle; serviceFee
                   <h3>{order.displayName}</h3>
                   <span>Actualizado {formatSpanishDate(order.updatedAt)}</span>
                 </div>
-                <strong>{formatEuros(order.totalCents)}</strong>
+                <strong>
+                  {formatEuros(
+                    order.totalCents + feeShareCents(serviceFeeCents, cycle.orders.length, index),
+                  )}
+                </strong>
               </div>
               <div className="food-admin-order__items">
                 {order.items.map((item) => (
@@ -299,7 +303,15 @@ function RestaurantHoursManager({
   );
 }
 
-function History({ cycles }: { cycles: AdminCycle[] }) {
+function History({
+  cycles,
+  busy,
+  onPayment,
+}: {
+  cycles: AdminCycle[];
+  busy: boolean;
+  onPayment: (orderId: string, paid: boolean) => void;
+}) {
   return (
     <section className="food-admin-history">
       <div className="food-section-heading">
@@ -324,17 +336,37 @@ function History({ cycles }: { cycles: AdminCycle[] }) {
               </span>
             </summary>
             <div className="food-history-cycle__body">
-              {cycle.orders.map((order) => (
-                <div className="food-history-order" key={order.id}>
-                  <div>
-                    <strong>{order.displayName}</strong>
-                    <span>
-                      {order.items.map((item) => `${item.quantity} × ${item.name}`).join(' · ')}
-                    </span>
+              {cycle.orders.map((order, index) => {
+                const share = feeShareCents(cycle.serviceFeeCents, cycle.orders.length, index);
+                return (
+                  <div className="food-history-order" key={order.id}>
+                    <div>
+                      <strong>{order.displayName}</strong>
+                      <span>
+                        {order.items.map((item) => `${item.quantity} × ${item.name}`).join(' · ')}
+                      </span>
+                    </div>
+                    <div className="food-history-amount">
+                      <strong>{formatEuros(order.totalCents + share)}</strong>
+                      {cycle.serviceFeeCents > 0 && (
+                        <span>
+                          {formatEuros(order.totalCents)} + {formatEuros(share)} de envío
+                        </span>
+                      )}
+                    </div>
+                    <label className="food-history-paid">
+                      Pagado
+                      <input
+                        type="checkbox"
+                        aria-label={`Pagado por ${order.displayName}`}
+                        checked={order.isPaid}
+                        disabled={busy}
+                        onChange={(event) => onPayment(order.id, event.currentTarget.checked)}
+                      />
+                    </label>
                   </div>
-                  <strong>{formatEuros(order.totalCents)}</strong>
-                </div>
-              ))}
+                );
+              })}
               <CycleTotals cycle={cycle} />
             </div>
           </details>
@@ -418,7 +450,7 @@ export function Component() {
     if (
       !current ||
       !window.confirm(
-        `Al cerrar el pedido nadie podrá enviarlo ni editarlo. Gastos de servicio: ${formatEuros(fee)}. ¿Quieres continuar?`,
+        `Al cerrar el pedido nadie podrá enviarlo ni editarlo. Gastos de envío: ${formatEuros(fee)}. ¿Quieres continuar?`,
       )
     )
       return;
@@ -539,7 +571,11 @@ export function Component() {
         )}
         <div id="admin-panel" role="tabpanel" aria-labelledby={`admin-tab-${tab}`} tabIndex={0}>
           {tab === 'history' ? (
-            <History cycles={history} />
+            <History
+              cycles={history}
+              busy={busy}
+              onPayment={(id, paid) => mutate(() => foodAdminApi.setOrderPaid(id, paid))}
+            />
           ) : tab === 'restaurants' ? (
             <RestaurantHoursManager
               catalog={catalog}
@@ -568,7 +604,7 @@ export function Component() {
                 </div>
                 <form className="food-admin-current__close" onSubmit={closeCycle}>
                   <label>
-                    <span>Gastos de servicio</span>
+                    <span>Gastos de envío</span>
                     <span className="food-admin-money-input">
                       <span aria-hidden="true">€</span>
                       <input

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { aggregateItems, parseServiceFee } from './admin';
+import { aggregateItems, feeShareCents, parseServiceFee } from './admin';
+
+it('distributes leftover cents in order without losing money', () => {
+  expect([0, 1, 2].map((index) => feeShareCents(250, 3, index))).toEqual([84, 83, 83]);
+  expect(feeShareCents(0, 1, 0)).toBe(0);
+  expect(feeShareCents(250, 0, 0)).toBe(0);
+});
 
 describe('administrator item grouping', () => {
   it('aggregates quantities, totals, and attributed notes', () => {
@@ -10,6 +16,7 @@ describe('administrator item grouping', () => {
         note: '',
         createdAt: '',
         updatedAt: '',
+        isPaid: false,
         totalCents: 800,
         items: [
           {
@@ -29,6 +36,7 @@ describe('administrator item grouping', () => {
         note: '',
         createdAt: '',
         updatedAt: '',
+        isPaid: false,
         totalCents: 400,
         items: [
           {
@@ -65,6 +73,7 @@ describe('administrator item grouping', () => {
         note: '',
         createdAt: '',
         updatedAt: '',
+        isPaid: false,
         totalCents: 0,
         items: [
           line('olives', 'Olivas', 1),

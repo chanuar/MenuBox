@@ -10,6 +10,11 @@ export function parseServiceFee(value: unknown) {
   return Number.isSafeInteger(cents) && cents >= 0 && cents <= 1_000_000 ? cents : null;
 }
 
+export function feeShareCents(fee: number, count: number, index: number) {
+  if (!count) return 0;
+  return Math.floor(fee / count) + (index < fee % count ? 1 : 0);
+}
+
 export function aggregateItems(orders: AdminOrder[]) {
   const items = new Map<
     string,

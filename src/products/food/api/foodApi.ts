@@ -92,6 +92,7 @@ type RawAdminItem = {
   note?: string | null;
 };
 type RawAdminOrder = {
+  is_paid: boolean;
   id: string;
   display_name?: string;
   note?: string | null;
@@ -338,6 +339,7 @@ function normalizeAdminCycle(cycle: RawAdminCycle | null): AdminCycle | null {
     note: order.note ?? '',
     createdAt: order.created_at ?? '',
     updatedAt: order.updated_at ?? '',
+    isPaid: order.is_paid === true,
     totalCents: Number(order.total_cents ?? 0),
     items: (order.items ?? []).map((item) => ({
       id: String(item.id),
@@ -427,6 +429,8 @@ export const foodAdminApi = {
     restaurantOptions = null;
     return restaurant;
   },
+  setOrderPaid: (orderId: string, paid: boolean) =>
+    rpc('food_admin_set_order_paid', { p_order_id: orderId, p_paid: paid }),
   closeCycle: (cycleId: string, serviceFeeCents: number) =>
     rpc('food_admin_close_cycle', { p_cycle_id: cycleId, p_service_fee_cents: serviceFeeCents }),
 };
