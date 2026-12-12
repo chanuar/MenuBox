@@ -173,15 +173,38 @@ describe('authenticated food administration', () => {
     expect(screen.getByText(/7,51\s*€/)).toBeVisible();
     expect(screen.getByText(/7,50\s*€/)).toBeVisible();
     const paid = screen.getByRole('checkbox', { name: 'Pagado por Ana' });
+    let finishSave!: () => void;
     mocks.setOrderPaid.mockImplementationOnce(async () => {
+      await new Promise<void>((resolve) => {
+        finishSave = resolve;
+      });
       mocks.history.mockResolvedValue([
-        { ...closed, orders: orders.map((order) => ({ ...order, isPaid: order.id === 'Ana' })) },
+        { ...closed, orders: orders.map((order) => ({ ...order, isPaid: true })) },
       ]);
     });
     await user.click(paid);
     expect(mocks.setOrderPaid).toHaveBeenCalledWith('Ana', true);
-    await waitFor(() => expect(paid).toBeChecked());
-    expect(screen.getByRole('checkbox', { name: 'Pagado por Luis' })).not.toBeChecked();
+    expect(paid).toBeChecked();
+    expect(paid).toHaveFocus();
+    expect(paid).toHaveAttribute('aria-busy', 'true');
+    await user.click(paid);
+    expect(mocks.setOrderPaid).toHaveBeenCalledOnce();
+    const other = screen.getByRole('checkbox', { name: 'Pagado por Luis' });
+    expect(other).not.toBeChecked();
+    mocks.setOrderPaid.mockImplementationOnce(async () => {
+      mocks.history.mockResolvedValue([
+        { ...closed, orders: orders.map((order) => ({ ...order, isPaid: order.id === 'Luis' })) },
+      ]);
+    });
+    await user.click(other);
+    expect(mocks.setOrderPaid).toHaveBeenCalledWith('Luis', true);
+    expect(paid).toBeChecked();
+    await waitFor(() => expect(other).toHaveAttribute('aria-busy', 'false'));
+    expect(other).toBeChecked();
+    expect(paid).toBeChecked();
+    await act(async () => finishSave());
+    await waitFor(() => expect(paid).toHaveAttribute('aria-busy', 'false'));
+    expect(paid).toBeChecked();
     mocks.setOrderPaid.mockRejectedValueOnce(new Error('Error al guardar'));
     await user.click(paid);
     expect(mocks.setOrderPaid).toHaveBeenLastCalledWith('Ana', false);

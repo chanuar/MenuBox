@@ -305,11 +305,11 @@ function RestaurantHoursManager({
 
 function History({
   cycles,
-  busy,
+  saving,
   onPayment,
 }: {
   cycles: AdminCycle[];
-  busy: boolean;
+  saving: Record<string, boolean>;
   onPayment: (orderId: string, paid: boolean) => void;
 }) {
   return (
@@ -359,9 +359,13 @@ function History({
                       <input
                         type="checkbox"
                         aria-label={`Pagado por ${order.displayName}`}
-                        checked={order.isPaid}
-                        disabled={busy}
-                        onChange={(event) => onPayment(order.id, event.currentTarget.checked)}
+                        checked={saving[order.id] ?? order.isPaid}
+                        aria-busy={saving[order.id] !== undefined}
+                        aria-disabled={saving[order.id] !== undefined}
+                        onChange={(event) => {
+                          if (saving[order.id] === undefined)
+                            onPayment(order.id, event.currentTarget.checked);
+                        }}
                       />
                     </label>
                   </div>
@@ -382,6 +386,7 @@ export function Component() {
   const [tab, setTab] = useState<'current' | 'restaurants' | 'history'>('current');
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<Error | null>(null);
+  const [saving, setSaving] = useState<Record<string, boolean>>({});
   const [notice, setNotice] = useState('');
   const [serviceFee, setServiceFee] = useState('0,00');
   const [serviceFeeError, setServiceFeeError] = useState('');
@@ -418,6 +423,24 @@ export function Component() {
       );
     } finally {
       setPending(false);
+    }
+  }
+
+  async function savePayment(id: string, paid: boolean) {
+    setSaving((previous) => ({ ...previous, [id]: paid }));
+    setError(null);
+    setNotice('');
+    try {
+      await foodAdminApi.setOrderPaid(id, paid);
+      await revalidate();
+    } catch (error) {
+      setError(error instanceof Error ? error : new Error('No se pudo guardar el pago.'));
+    } finally {
+      setSaving((previous) => {
+        const next = { ...previous };
+        delete next[id];
+        return next;
+      });
     }
   }
 
@@ -571,11 +594,7 @@ export function Component() {
         )}
         <div id="admin-panel" role="tabpanel" aria-labelledby={`admin-tab-${tab}`} tabIndex={0}>
           {tab === 'history' ? (
-            <History
-              cycles={history}
-              busy={busy}
-              onPayment={(id, paid) => mutate(() => foodAdminApi.setOrderPaid(id, paid))}
-            />
+            <History cycles={history} saving={saving} onPayment={savePayment} />
           ) : tab === 'restaurants' ? (
             <RestaurantHoursManager
               catalog={catalog}

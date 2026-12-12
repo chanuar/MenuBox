@@ -1950,6 +1950,15 @@ body.food-page .food-admin-current :focus-visible {
   min-height: 44px;
   cursor: pointer;
 }
+.food-history-paid input {
+  cursor: inherit;
+}
+.food-history-paid:hover {
+  color: var(--food-herb);
+}
+.food-history-paid:has(input[aria-busy='true']) {
+  cursor: progress;
+}
 @media (max-width: 600px) {
   .food-history-order {
     grid-template-columns: minmax(0, 1fr) auto;
