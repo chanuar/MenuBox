@@ -28,6 +28,7 @@ Weekly team lunch ordering. A static Vite app (React 19, React Router 7, strict 
 - `/` and `/options` are public. `/admin`, `/roulette`, `/demo` and unknown paths stay `noindex`; unknown direct requests return `404.html`.
 - Page metadata exists twice: in each static HTML entry and in `src/app/RouteEnvironment.tsx`. `src/app/main.tsx` removes the static tags at startup, so change both. The site URL is `https://menubox.chanuar.com`.
 - A new route needs an HTML entry listed in `vite.config.js`, a route with `handle.page` in `src/app/router.tsx` and its text in `RouteEnvironment.tsx`. Indexed routes also go in `CANONICAL_PATH` and `public/sitemap.xml`.
+- `/` and `/options` keep the heading and description of `src/products/food/model/publicPages.ts` while loading, without an open order and after a failed request. Google marks them as soft 404 when an error or empty state replaces them.
 - Product code goes in `src/products/food/`; startup, routing, metadata and the 404 page go in `src/app/`.
 
 ## Accessibility

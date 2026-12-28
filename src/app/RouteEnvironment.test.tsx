@@ -229,24 +229,69 @@ describe('route surfaces', () => {
     }
   });
 
+  it.each([
+    ['/', 'food', 'Pedidos de comida en equipo'],
+    ['/options', 'options', 'Cartas y horarios de restaurantes'],
+  ])(
+    'keeps the public introduction of %s when its data fails to load',
+    async (path, page, name) => {
+      const router = createMemoryRouter(
+        [
+          {
+            Component: RouteEnvironment,
+            HydrateFallback,
+            children: [
+              {
+                Component: FoodLayout,
+                ErrorBoundary,
+                children: [
+                  {
+                    path,
+                    handle: { page },
+                    Component: Page,
+                    loader: () => Promise.reject(new Error('Database connection detail')),
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        { initialEntries: [path] },
+      );
+      render(<RouterProvider router={router} />);
+      expect(await screen.findByRole('alert')).toHaveTextContent('No se ha podido recuperar');
+      expect(screen.getByRole('heading', { level: 1, name })).toBeVisible();
+      expect(screen.getByRole('heading', { name: /en tres pasos/ })).toBeVisible();
+      expect(document.head.querySelector('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        `https://menubox.chanuar.com${path}`,
+      );
+    },
+  );
+
   it('provides navigation and a read retry after a route failure without exposing technical details', async () => {
     const loader = vi
       .fn()
       .mockRejectedValueOnce(new Error('Database connection detail'))
       .mockResolvedValue(null);
-    const router = createMemoryRouter([
-      {
-        Component: RouteEnvironment,
-        HydrateFallback,
-        children: [
-          {
-            Component: FoodLayout,
-            ErrorBoundary,
-            children: [{ path: '/', handle: { page: 'food' }, Component: Page, loader }],
-          },
-        ],
-      },
-    ]);
+    const router = createMemoryRouter(
+      [
+        {
+          Component: RouteEnvironment,
+          HydrateFallback,
+          children: [
+            {
+              Component: FoodLayout,
+              ErrorBoundary,
+              children: [
+                { path: '/roulette', handle: { page: 'roulette' }, Component: Page, loader },
+              ],
+            },
+          ],
+        },
+      ],
+      { initialEntries: ['/roulette'] },
+    );
     render(<RouterProvider router={router} />);
     const user = userEvent.setup();
     expect(

@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
-import { Link, Outlet, useNavigation, useRevalidator } from 'react-router';
+import { Link, Outlet, useLocation, useNavigation, useRevalidator } from 'react-router';
 import FoodHeader from '../components/FoodHeader';
 import FoodMark from '../components/FoodMark';
+import OrderGuide from '../components/OrderGuide';
+import { publicPageAt } from '../model/publicPages';
 import '../food.css';
 
 export function Component() {
@@ -20,6 +22,7 @@ export function Component() {
 
 export function ErrorBoundary() {
   const revalidator = useRevalidator();
+  const intro = publicPageAt(useLocation().pathname);
   useEffect(() => {
     document.getElementById('main-content')?.focus();
     return () => document.getElementById('main-content')?.focus({ preventScroll: true });
@@ -31,9 +34,10 @@ export function ErrorBoundary() {
         <div className="food-state__symbol">
           <FoodMark />
         </div>
-        <p className="food-kicker">Una pausa en la cocina</p>
-        <h1>No hemos podido cargar MenuBox</h1>
-        <p role="alert">
+        <p className="food-kicker">{intro ? 'La mesa del equipo' : 'Una pausa en la cocina'}</p>
+        <h1>{intro?.heading ?? 'No hemos podido cargar MenuBox'}</h1>
+        {intro && <p>{intro.description}</p>}
+        <p role="alert" className={intro ? 'food-state__notice' : undefined}>
           No se ha podido recuperar la información. Comprueba tu conexión y vuelve a cargar la
           página.
         </p>
@@ -50,6 +54,7 @@ export function ErrorBoundary() {
             Ir a mi pedido
           </Link>
         </div>
+        {intro && <OrderGuide />}
       </main>
     </div>
   );

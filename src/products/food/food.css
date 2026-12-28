@@ -1133,6 +1133,14 @@ body.food-page :focus-visible {
   max-width: 500px;
   color: var(--food-muted);
 }
+.food-state--centered > .food-state__notice {
+  max-width: 560px;
+  margin: 12px 0 0;
+  padding: 14px 20px;
+  border: 1px dashed var(--food-line);
+  border-radius: 14px;
+  color: inherit;
+}
 .food-state--centered .food-button {
   margin-top: 18px;
 }

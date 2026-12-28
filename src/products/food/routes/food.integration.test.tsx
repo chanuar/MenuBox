@@ -48,7 +48,7 @@ describe('food route integration without configured Supabase', () => {
   it('shows the friendly no-active-week state', async () => {
     renderRoute(OrderRoute, orderLoader, '/');
     expect(
-      await screen.findByRole('heading', { name: 'Estamos preparando la próxima mesa' }),
+      await screen.findByRole('heading', { name: 'Pedidos de comida en equipo' }),
     ).toBeVisible();
     expect(screen.getByRole('link', { name: 'Explorar restaurantes' })).toHaveAttribute(
       'href',

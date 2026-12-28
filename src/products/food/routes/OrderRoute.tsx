@@ -3,6 +3,8 @@ import type { FormEvent, MouseEvent } from 'react';
 import { Link, useBlocker, useLoaderData } from 'react-router';
 import { FoodApiError, getActiveMenu, getOrder, submitOrder, updateOrder } from '../api/foodApi';
 import FoodHeader from '../components/FoodHeader';
+import OrderGuide from '../components/OrderGuide';
+import { PUBLIC_PAGES } from '../model/publicPages';
 import FoodMark from '../components/FoodMark';
 import { MenuItemCard, ItemDetailModal, QuantityControl } from '../components/MenuItems';
 import { OpeningHours } from '../components/OpeningHours';
@@ -88,11 +90,12 @@ function EmptyWeek() {
       <div className="food-state__symbol" aria-hidden="true">
         <FoodMark />
       </div>
-      <p className="food-kicker">Esta semana</p>
-      <h1>Estamos preparando la próxima mesa</h1>
-      <p>
-        Ahora no hay ningún pedido abierto. Puedes consultar las cartas o probar cómo se hace un
-        pedido en equipo.
+      <p className="food-kicker">La mesa del equipo</p>
+      <h1>{PUBLIC_PAGES['/'].heading}</h1>
+      <p>{PUBLIC_PAGES['/'].description}</p>
+      <p className="food-state__notice">
+        El pedido de esta semana todavía no está abierto. Mientras tanto, puedes consultar las
+        cartas o probar cómo se hace un pedido en equipo.
       </p>
       <div className="food-state__actions">
         <Link className="food-button" to="/demo">
@@ -105,38 +108,7 @@ function EmptyWeek() {
           Dejarlo a la suerte
         </Link>
       </div>
-      <section className="food-how-it-works" aria-labelledby="order-guide-title">
-        <p className="food-kicker">Así funciona MenuBox</p>
-        <h2 id="order-guide-title">Del menú al pedido, en tres pasos</h2>
-        <ol>
-          <li>
-            <h3>Elige tus platos</h3>
-            <p>
-              Cuando se abre el pedido del equipo, explora la carta del restaurante y añade las
-              cantidades que quieras.
-            </p>
-          </li>
-          <li>
-            <h3>Revisa y envía</h3>
-            <p>
-              Comprueba los platos y el total, escribe tu nombre y añade cualquier nota antes de
-              enviar tu selección.
-            </p>
-          </li>
-          <li>
-            <h3>Vuelve cuando lo necesites</h3>
-            <p>
-              Tu confirmación queda accesible desde este navegador. Puedes modificar el pedido
-              mientras siga abierto.
-            </p>
-          </li>
-        </ol>
-        <p className="food-how-it-works__credit">
-          Un proyecto de <a href="https://chanuar.com">Carlos Chanuar</a>
-          {' · '}
-          <a href="https://github.com/chanuar/MenuBox">Ver código</a>
-        </p>
-      </section>
+      <OrderGuide />
     </main>
   );
 }

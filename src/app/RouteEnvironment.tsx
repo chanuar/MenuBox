@@ -2,19 +2,18 @@ import { useEffect, useRef } from 'react';
 import { Outlet, useLocation, useMatches } from 'react-router';
 import FoodHeader from '../products/food/components/FoodHeader';
 import FoodMark from '../products/food/components/FoodMark';
+import { PUBLIC_PAGES, publicPageAt } from '../products/food/model/publicPages';
 
 const SITE_URL = 'https://menubox.chanuar.com';
 
 const META = {
   food: {
     title: 'MenuBox | Pedidos de comida en equipo',
-    description:
-      'Organiza el pedido semanal de comida con MenuBox. Cada persona elige sus platos y quien llama al restaurante tiene todo el pedido en un solo resumen.',
+    description: PUBLIC_PAGES['/'].description,
   },
   options: {
     title: 'Cartas, precios y horarios de restaurantes | MenuBox',
-    description:
-      'Consulta los horarios de los restaurantes del equipo, abre cada carta y busca platos y precios antes de elegir dónde comer.',
+    description: PUBLIC_PAGES['/options'].description,
   },
   demo: {
     title: 'Demo | MenuBox',
@@ -121,13 +120,7 @@ export function RouteEnvironment({ loading = false }: { loading?: boolean }) {
               <FoodMark />
             </div>
             <p className="food-kicker">La mesa del equipo</p>
-            <h1>
-              {name === 'food'
-                ? 'Pedidos de comida en equipo'
-                : name === 'options'
-                  ? 'Cartas y horarios de restaurantes'
-                  : 'Preparando la mesa'}
-            </h1>
+            <h1>{publicPageAt(canonicalPath ?? '')?.heading ?? 'Preparando la mesa'}</h1>
             {canonicalPath && <p>{meta.description}</p>}
             <p role="status">Estamos cargando MenuBox.</p>
           </main>
